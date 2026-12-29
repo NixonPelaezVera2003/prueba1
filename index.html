@@ -4,14 +4,323 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prueba 1</title>
+<title>Un mensaje para ti ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(145deg, #21152e, #542747, #9b526b);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.stars span {
+    position: absolute;
+    bottom: -40px;
+    color: #ffc5d9;
+    opacity: .5;
+    animation: float 9s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    color: #f6c8d9;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.intro {
+    color: #efd6e1;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    width: 170px;
+    height: 120px;
+    margin: 0 auto 30px;
+    position: relative;
+    cursor: pointer;
+    background: #f6a9c4;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #130b1b66;
+    transition: transform .3s;
+}
+
+.envelope:hover {
+    transform: translateY(-7px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 85px solid transparent;
+    border-right: 85px solid transparent;
+    border-top: 70px solid #ffcee0;
+    transform-origin: top;
+    transition: transform .5s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    top: 38px;
+    left: 72px;
+    color: #a93665;
+    font-size: 27px;
+    z-index: 4;
+    transition: opacity .2s;
+}
+
+.envelope.open::after {
+    opacity: 0;
+}
+
+.envelope-label {
+    font-size: 13px;
+    color: #f8dce8;
+    margin-top: -18px;
+    margin-bottom: 25px;
+}
+
+.letter {
+    display: none;
+    background: #fff8f7;
+    color: #58364a;
+    border-radius: 22px;
+    padding: 28px 23px;
+    box-shadow: 0 15px 45px #160c1d66;
+    animation: appear .8s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter .heart {
+    font-size: 38px;
+    margin-bottom: 15px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+.letter h2 {
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.message {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.small {
+    font-size: 13px;
+    color: #9b7185;
+    line-height: 1.6;
+    margin-bottom: 23px;
+}
+
+.whatsapp {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    background: #25d366;
+    color: white;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.whatsapp:hover {
+    background: #1ebe5b;
+    transform: translateY(-3px);
+}
+
+.footer {
+    font-size: 12px;
+    color: #e9c5d6;
+    margin-top: 25px;
+}
+
+.reset {
+    border: none;
+    background: transparent;
+    color: #f4c6d9;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+</style>
 </head>
+
 <body>
 
-<button onclick="window.location.href='https://wa.me/593981739259?text=te extraño'">
-Este es el botón
-</button>
+<div class="stars" id="stars"></div>
+
+<main class="container">
+
+    <div class="subtitle">UNA PEQUEÑA SORPRESA</div>
+
+    <h1>Hola, tú ❤️</h1>
+
+    <p class="intro">
+        Hay algo que quería decirte...
+        pero primero tienes que abrir algo.
+    </p>
+
+    <div class="envelope" id="envelope"
+         onclick="openLetter()"></div>
+
+    <div class="envelope-label" id="hint">
+        Toca el sobre para descubrirlo
+    </div>
+
+    <section class="letter" id="letter">
+
+        <div class="heart">❤️</div>
+
+        <h2>Quería decirte algo...</h2>
+
+        <p class="message">
+            No he dejado de pensar en ti,
+            <strong>te extraño.</strong>
+        </p>
+
+        <p class="small">
+            No sé si esperabas encontrar esto,
+            pero me gustaría volver a hablar contigo.
+            Si tú también quieres, aquí estoy.
+        </p>
+
+        <a class="whatsapp"
+           href="https://wa.me/593981739259?text=Hola"
+           target="_blank">
+            💌 Enviarme un hola
+        </a>
+
+        <button class="reset" onclick="restart()">
+            Volver a abrir la sorpresa
+        </button>
+
+    </section>
+
+    <div class="footer">
+        Hecho con cariño.
+    </div>
+
+</main>
+
+<script>
+
+// Abrir la carta
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        envelope.style.display = "none";
+        document.getElementById("hint").style.display = "none";
+        letter.classList.add("show");
+    }, 450);
+}
+
+// Reiniciar la sorpresa
+function restart() {
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    letter.classList.remove("show");
+
+    setTimeout(() => {
+        envelope.style.display = "block";
+        envelope.classList.remove("open");
+        document.getElementById("hint").style.display = "block";
+    }, 300);
+}
+
+// Estrellas y corazones flotantes
+const symbols = ["♥", "♡", "✦", "✨"];
+
+for (let i = 0; i < 22; i++) {
+    const star = document.createElement("span");
+
+    star.textContent = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 9 + "s";
+    star.style.animationDuration = (6 + Math.random() * 8) + "s";
+    star.style.fontSize = (12 + Math.random() * 20) + "px";
+
+    document.getElementById("stars").appendChild(star);
+}
+
+</script>
 
 </body>
 </html>
-
