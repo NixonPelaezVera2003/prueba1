@@ -1,0 +1,183 @@
+
+**Archivo: `index.html`**
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tengo algo para ti</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #fff1f2, #fce7f3, #fdf2f8);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: #49313c;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    padding: 40px 25px;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(120,60,90,0.12);
+    animation: appear 1s ease;
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.8s infinite;
+}
+
+h1 {
+    font-size: 29px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #806575;
+    margin-bottom: 30px;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #e879a1, #d94680);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(217,70,128,0.25);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(217,70,128,0.35);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.footer {
+    margin-top: 22px;
+    font-size: 12px;
+    color: #b18c9f;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.floating-heart {
+    position: absolute;
+    color: rgba(217,70,128,0.15);
+    font-size: 25px;
+    animation: float 7s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    to {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart">♡</div>
+
+    <h1>Tengo algo para ti</h1>
+
+    <p>
+        Si has llegado hasta aquí,
+        quizás quieras saludarme.
+    </p>
+
+    <button onclick="enviarHola()">
+        Enviar un hola 💌
+    </button>
+
+    <div class="footer">
+        No tienes que escribir nada.
+    </div>
+</div>
+
+<script>
+/* CONFIGURACIÓN */
+const MI_NUMERO = "593XXXXXXXXX";
+
+function enviarHola() {
+    if (MI_NUMERO.includes("X")) {
+        alert("Primero debes configurar tu número de WhatsApp.");
+        return;
+    }
+
+    const mensaje = encodeURIComponent("Hola");
+
+    const enlace = `https://wa.me/${MI_NUMERO}?text=${mensaje}`;
+
+    window.location.href = enlace;
+}
+
+/* Corazones decorativos */
+for (let i = 0; i < 12; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.textContent = "♡";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDelay = Math.random() * 7 + "s";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
+```
+
